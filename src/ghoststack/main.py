@@ -1,0 +1,21 @@
+from fastapi import FastAPI
+
+from ghoststack.db.session import check_db_connection
+
+app = FastAPI(
+    title="GhostStack API",
+    description="Multi-agent AI system that tracks architectural decisions and prevents tech debt.",
+    version="0.1.0",
+)
+
+
+@app.get("/health")
+async def health_check() -> dict[str, str]:
+    """Returnează starea serviciului și a bazei de date."""
+    db_status = "ok"
+    try:
+        await check_db_connection()
+    except Exception:
+        db_status = "error"
+
+    return {"status": "ok", "service": "ghoststack", "database": db_status}
