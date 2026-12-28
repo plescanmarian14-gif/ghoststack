@@ -1,7 +1,7 @@
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
-
+from ghoststack.api.decisions import router as decisions_router
 from ghoststack.db.session import check_db_connection, init_db
 
 
@@ -17,6 +17,7 @@ app = FastAPI(
     version="0.1.0",
     lifespan=lifespan,
 )
+app.include_router(decisions_router)
 
 
 @app.get("/health")

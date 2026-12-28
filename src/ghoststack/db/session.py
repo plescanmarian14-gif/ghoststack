@@ -1,6 +1,6 @@
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
-
+from collections.abc import AsyncGenerator
 from ghoststack.core.config import settings
 from ghoststack.db.models import Base
 
@@ -25,3 +25,8 @@ async def init_db() -> None:
     async with engine.begin() as conn:
         await conn.execute(text("CREATE EXTENSION IF NOT EXISTS vector"))
         await conn.run_sync(Base.metadata.create_all)
+
+async def get_db() -> AsyncGenerator[AsyncSession, None]:
+    """Oferă o sesiune asincronă de DB per request și o închide automat."""
+    async with AsyncSessionLocal() as session:
+        yield session
